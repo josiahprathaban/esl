@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESL Speaking Practice</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6fa; margin: 0; line-height: 1.6; color: #333; }
+    .container { max-width: 800px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); padding: 32px; }
+    h1, h2 { color: #2c3e50; }
+    h1 { text-align: center; margin-bottom: 30px; font-size: 2.2em; }
+    .exercise { margin-bottom: 35px; background: #f8f9fa; padding: 25px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+    button { padding: 12px 25px; font-size: 1em; border-radius: 6px; border: none; background: #4f8cff; color: #fff; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 5px rgba(79,140,255,0.3); }
+    button:hover { background: #3570d4; transform: translateY(-2px); }
+    .feedback { margin-top: 20px; font-weight: bold; min-height: 50px; padding: 15px; border-radius: 6px; }
+    .navigation { margin-top: 40px; text-align: center; padding-top: 20px; border-top: 1px solid #eee; }
+    .navigation a { display: inline-block; margin: 0 15px; text-decoration: none; color: #4f8cff; font-weight: 600; transition: all 0.2s; }
+    .navigation a:hover { color: #3570d4; transform: translateY(-2px); }
+    .correct { color: #28a745; background-color: #d4edda; padding: 10px; border-radius: 6px; display: block; }
+    .incorrect { color: #dc3545; background-color: #f8d7da; padding: 10px; border-radius: 6px; display: block; }
+    .card { border: 1px solid #e9ecef; border-radius: 10px; padding: 20px; margin: 15px 0; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .card-front { font-weight: bold; font-size: 1.2em; }
+    .card-back { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #dee2e6; }
+    .controls { display: flex; gap: 10px; margin-top: 20px; }
+    .timer { font-weight: bold; margin: 15px 0; font-size: 1.2em; color: #495057; padding: 10px; background: #e9ecef; border-radius: 6px; display: inline-block; }
+    .topic-list { max-height: 300px; overflow-y: auto; margin: 20px 0; }
+    .topic { padding: 12px; background: white; margin: 8px 0; border-radius: 6px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: all 0.2s; }
+    .topic:hover { background: #e8f4fd; transform: translateX(5px); }
+    .selected-topic { background: #e8f4fd; border-left: 4px solid #4f8cff; }
+    .pronunciation-word { font-size: 1.6em; font-weight: bold; text-align: center; margin: 25px 0; color: #2c3e50; }
+    .record-btn { background: #dc3545; box-shadow: 0 2px 5px rgba(220,53,69,0.3); }
+    .record-btn:hover { background: #c82333; }
+    .minimal-pairs { display: flex; justify-content: center; gap: 30px; margin: 25px 0; }
+    .minimal-pair { font-size: 1.4em; padding: 15px 25px; background: white; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.08); transition: all 0.2s; }
+    .minimal-pair:hover { background: #e8f4fd; transform: translateY(-3px); }
+    .sample-answer { margin-top: 20px; padding: 15px; background: #e8f4fd; border-radius: 8px; display: none; }
+    .sample-answer h3 { margin-top: 0; color: #2c3e50; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>English Speaking Practice</h1>
+    
+    <div class="exercise">
+      <h2>Exercise 1: Pronunciation Practice</h2>
+      
+      <p>Practice pronouncing these commonly difficult minimal pairs:</p>
+      
+      <div id="pronunciation-container">
+        <div class="pronunciation-word">ship / sheep</div>
+        <div class="minimal-pairs">
+          <div class="minimal-pair" onclick="playWord('ship')">ship</div>
+          <div class="minimal-pair" onclick="playWord('sheep')">sheep</div>
+        </div>
+        
+        <button class="record-btn" onclick="startRecording('pronunciation')">Record Your Voice</button>
+        <button onclick="nextPronunciationPair()">Next Pair</button>
+        <div id="pronunciation-feedback" class="feedback"></div>
+      </div>
+    </div>
+    
+    <div class="exercise">
+      <h2>Exercise 2: Describe an Image</h2>
+      
+      <div id="image-description">
+        <img src="/images.jpeg" alt="Busy city street with people and buildings" style="max-width: 100%; border-radius: 8px;">
+        
+        <p><strong>Task:</strong> Describe this image in detail. Include information about:</p>
+        <ul>
+          <li>What you can see in the image</li>
+          <li>What people are doing</li>
+          <li>What the atmosphere is like</li>
+          <li>What you think about this place</li>
+        </ul>
+        
+        <p>You have 1 minute to prepare and 2 minutes to speak.</p>
+        
+        <div class="timer" id="image-timer">Time: 00:00</div>
+        
+        <div class="controls">
+          <button onclick="startTimer('image')">Start Preparation</button>
+          <button class="record-btn" onclick="startRecording('image')">Start Speaking</button>
+          <button onclick="nextImage()">Next Image</button>
+          <button onclick="showSampleAnswer('image')">Show Sample Answer</button>
+        </div>
+        
+        <div id="image-feedback" class="feedback"></div>
+        
+        <div id="image-sample-answer" class="sample-answer">
+          <h3>Sample Answer:</h3>
+          <p>This image shows a busy city street in what appears to be a major urban center. I can see several tall buildings and skyscrapers that line both sides of the street, suggesting this is likely a commercial or business district.</p>
+          <p>There are many people walking along the sidewalks. Some appear to be commuters or office workers based on their formal attire, while others might be tourists or shoppers. Several vehicles can be seen on the road, including cars and what looks like a public bus, indicating it's a main transportation route.</p>
+          <p>The atmosphere seems very lively and bustling. It has the energy of a typical workday in a large city, with everyone moving purposefully to their destinations. The presence of so many people gives it a vibrant, energetic feel, though it might also be somewhat hectic and perhaps stressful for those who aren't used to such busy environments.</p>
+          <p>Personally, I find places like this exciting but also a bit overwhelming. While I appreciate the energy and opportunities that busy city centers offer, I sometimes prefer quieter environments. However, this location probably has excellent amenities, restaurants, and shops nearby, making it a convenient place for both work and leisure activities.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="exercise">
+      <h2>Exercise 3: Speaking Topics</h2>
+      
+      <p><strong>Instructions:</strong> Select a topic from the list below. You will have 1 minute to prepare your thoughts and 2 minutes to speak about the topic.</p>
+      
+      <div class="topic-list" id="topic-list">
+        <div class="topic" onclick="selectTopic(this)">Describe a place you would like to visit in the future.</div>
+        <div class="topic" onclick="selectTopic(this)">Talk about a skill you would like to learn.</div>
+        <div class="topic" onclick="selectTopic(this)">Describe a person who has had a significant influence on your life.</div>
+        <div class="topic" onclick="selectTopic(this)">Discuss the advantages and disadvantages of social media.</div>
+        <div class="topic" onclick="selectTopic(this)">Talk about your favorite form of transportation and explain why you like it.</div>
+        <div class="topic" onclick="selectTopic(this)">Describe a hobby you enjoy and explain why you find it interesting.</div>
+        <div class="topic" onclick="selectTopic(this)">Talk about a festival or celebration in your country.</div>
+        <div class="topic" onclick="selectTopic(this)">Discuss the importance of education in today's world.</div>
+        <div class="topic" onclick="selectTopic(this)">Describe a book or movie that has influenced you.</div>
+        <div class="topic" onclick="selectTopic(this)">Talk about changes you have seen in your hometown over the years.</div>
+      </div>
+      
+      <div class="timer" id="topic-timer">Time: 00:00</div>
+      
+      <div class="controls">
+        <button onclick="startTimer('topic')">Start Preparation</button>
+        <button class="record-btn" onclick="startRecording('topic')">Start Speaking</button>
+        <button onclick="showSampleAnswer('topic')">Show Sample Answer</button>
+      </div>
+      
+      <div id="topic-feedback" class="feedback"></div>
+      
+      <div id="topic-sample-answer" class="sample-answer">
+        <h3>Sample Answer: Describe a place you would like to visit</h3>
+        <p>I've always dreamed of visiting Japan, particularly Kyoto. This city fascinates me because it perfectly blends the traditional and modern aspects of Japanese culture.</p>
+        <p>Kyoto is famous for its numerous temples and shrines, such as the stunning golden Kinkaku-ji and the impressive Fushimi Inari Shrine with its thousands of red torii gates. I'm particularly interested in seeing these historical sites because they represent centuries of Japanese history and religious traditions.</p>
+        <p>Beyond the historical sites, I'm excited to experience the beautiful natural scenery in Kyoto, especially during cherry blossom season when the parks and gardens are transformed into magnificent pink landscapes. The Arashiyama Bamboo Grove is another natural wonder I'd love to walk through, with its towering bamboo stalks creating an almost magical atmosphere.</p>
+        <p>I also want to experience everyday life in Kyoto by exploring local markets, trying authentic Japanese cuisine, and perhaps participating in a traditional tea ceremony. I believe immersing myself in these cultural experiences would give me a deeper understanding of Japanese values and way of life.</p>
+        <p>Overall, visiting Kyoto would be not just a vacation but an educational journey that would broaden my horizons and give me memories to cherish for a lifetime.</p>
+      </div>
+    </div>
+    
+    <div class="exercise">
+      <h2>Exercise 4: Role Play</h2>
+      
+      <div class="card">
+        <div class="card-front">Situation: You are at a hotel and there's a problem with your room. Speak to the receptionist about the issue.</div>
+        <div class="card-back">
+          <p><strong>Things to mention:</strong></p>
+          <ul>
+            <li>Explain what the problem is (e.g., air conditioning not working, noise, etc.)</li>
+            <li>Describe how it's affecting your stay</li>
+            <li>Ask for a solution</li>
+            <li>Respond to what the receptionist offers</li>
+          </ul>
+        </div>
+        <button onclick="toggleCardBack(this)">Show Details</button>
+      </div>
+      
+      <button class="record-btn" onclick="startRecording('roleplay')">Start Role Play</button>
+      <button onclick="nextRolePlay()">Next Role Play</button>
+      <button onclick="showSampleAnswer('roleplay')">Show Sample Answer</button>
+      <div id="roleplay-feedback" class="feedback"></div>
+      
+      <div id="roleplay-sample-answer" class="sample-answer">
+        <h3>Sample Answer: Hotel Problem</h3>
+        <p><strong>You:</strong> Excuse me, I'd like to speak to you about a problem with my room. I'm staying in Room 307.</p>
+        <p><strong>Receptionist:</strong> I'm sorry to hear that, sir/madam. What seems to be the problem?</p>
+        <p><strong>You:</strong> The air conditioning in my room isn't working properly. It makes a loud noise and doesn't cool the room effectively. I checked the settings and tried turning it off and on again, but it's still not functioning correctly.</p>
+        <p><strong>Receptionist:</strong> I apologize for the inconvenience. How is this affecting your stay?</p>
+        <p><strong>You:</strong> Well, it was quite hot last night, so I had trouble sleeping. Also, the noise from the air conditioner is quite disturbing, especially when I'm trying to work or rest.</p>
+        <p><strong>Receptionist:</strong> I understand, and I'm very sorry about this. Would you like our maintenance staff to take a look at it, or would you prefer to change rooms?</p>
+        <p><strong>You:</strong> I'd prefer to change rooms if that's possible. I have an important meeting tomorrow, and I really need to get a good night's sleep tonight.</p>
+        <p><strong>Receptionist:</strong> Of course, I completely understand. We have another room available on the fourth floor with a similar layout. Would you like to take a look at it before moving your belongings?</p>
+        <p><strong>You:</strong> Yes, that would be great. Also, would it be possible to have someone help me with my luggage?</p>
+        <p><strong>Receptionist:</strong> Absolutely. I'll have our bellhop assist you right away. Again, I apologize for the inconvenience, and we'll do everything we can to make the rest of your stay more comfortable.</p>
+        <p><strong>You:</strong> Thank you, I appreciate your help with this matter.</p>
+      </div>
+    </div>
+
+    <div class="navigation">
+      <a href="index.html">Home</a> | 
+      <a href="writing.html">Writing</a> | 
+      <a href="reading.html">Reading</a> | 
+      <a href="listening.html">Listening</a>
+    </div>
+  </div>
+
+  <script>
+    // Pronunciation Pairs
+    const pronunciationPairs = [
+      "ship / sheep",
+      "chair / share",
+      "walk / work",
+      "bat / bad",
+      "rice / lice",
+      "thin / fin",
+      "cheap / jeep",
+      "vest / west",
+      "think / sink",
+      "three / tree"
+    ];
+    
+    let currentPairIndex = 0;
+    
+    function nextPronunciationPair() {
+      currentPairIndex = (currentPairIndex + 1) % pronunciationPairs.length;
+      document.querySelector('.pronunciation-word').textContent = pronunciationPairs[currentPairIndex];
+      
+      // Update the minimal pairs
+      const pair = pronunciationPairs[currentPairIndex].split(' / ');
+      const minimalPairsContainer = document.querySelector('.minimal-pairs');
+      minimalPairsContainer.innerHTML = `
+        <div class="minimal-pair" onclick="playWord('${pair[0]}')">${pair[0]}</div>
+        <div class="minimal-pair" onclick="playWord('${pair[1]}')">${pair[1]}</div>
+      `;
+      
+      document.getElementById('pronunciation-feedback').innerHTML = '';
+    }
+    
+    function playWord(word) {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.rate = 0.9; // Slightly slower than normal
+        speechSynthesis.speak(utterance);
+      } else {
+        alert("Your browser doesn't support speech synthesis. Try Chrome or Edge.");
+      }
+    }
+    
+    // Image Description
+    const images = [
+      "https://i.imgur.com/8RXRdGZ.jpg", // city street
+      "https://i.imgur.com/jYdYCmJ.jpg", // beach scene
+      "https://i.imgur.com/pHzwTnC.jpg"  // busy market
+    ];
+    
+    const imageSampleAnswers = [
+      // City street sample answer is already defined in HTML
+      `<h3>Sample Answer: Beach Scene</h3>
+      <p>This image shows a beautiful beach scene with clear blue water and golden sand. The sky is bright and blue with a few scattered clouds, suggesting it's a warm, sunny day.</p>
+      <p>There are several people enjoying the beach. Some are swimming in the water, while others are relaxing on the sand, perhaps sunbathing or reading. I can also see a few children building sand castles near the shoreline.</p>
+      <p>The atmosphere appears very relaxed and peaceful. It has that typical vacation feeling – carefree and rejuvenating. The gentle waves and open horizon create a sense of calm and spaciousness.</p>
+      <p>I think this place would be a wonderful destination for a holiday. It looks clean and uncrowded, which I appreciate in a beach. The clear water suggests it would be great for swimming and perhaps even snorkeling to observe marine life. Personally, I enjoy beaches because they offer a perfect balance of relaxation and activities like swimming, walking along the shore, or playing beach games.</p>`,
+      
+      `<h3>Sample Answer: Busy Market</h3>
+      <p>This image depicts a vibrant, bustling market filled with various stalls and many people. The market appears to be either indoors or covered, with numerous colorful displays of goods arranged in rows.</p>
+      <p>There are many people moving through the market aisles. Some are examining products, others are engaged in transactions with vendors, and some are simply walking through. The vendors are actively displaying their merchandise and interacting with potential customers.</p>
+      <p>The atmosphere seems extremely lively and energetic. There's a sense of hustle and bustle that's characteristic of busy markets. It probably has interesting sounds, smells, and sights that stimulate all the senses – from the calls of vendors to the aroma of fresh produce or prepared foods.</p>
+      <p>I find places like this fascinating because they represent an authentic slice of local culture and daily life. Markets like this one often offer the freshest products and unique items that you might not find in regular stores. I enjoy exploring such markets when traveling because they provide insight into local cuisine, crafts, and social interactions. However, I sometimes find very crowded places a bit overwhelming, so I might prefer to visit during less busy hours.</p>`
+    ];
+    
+    let currentImageIndex = 0;
+    
+    function nextImage() {
+      currentImageIndex = (currentImageIndex + 1) % images.length;
+      document.querySelector('#image-description img').src = images[currentImageIndex];
+      document.getElementById('image-timer').textContent = 'Time: 00:00';
+      document.getElementById('image-feedback').innerHTML = '';
+      document.getElementById('image-sample-answer').style.display = 'none';
+      
+      // Update the sample answer for this image
+      if (currentImageIndex > 0) {
+        document.getElementById('image-sample-answer').innerHTML = imageSampleAnswers[currentImageIndex - 1];
+      }
+    }
+    
+    // Speaking Topics
+    function selectTopic(element) {
+      document.querySelectorAll('.topic').forEach(topic => {
+        topic.classList.remove('selected-topic');
+      });
+      element.classList.add('selected-topic');
+      document.getElementById('topic-timer').textContent = 'Time: 00:00';
+      document.getElementById('topic-feedback').innerHTML = '';
+      document.getElementById('topic-sample-answer').style.display = 'none';
+      
+      // Update the sample answer heading for the selected topic
+      const topicText = element.textContent;
+      document.querySelector('#topic-sample-answer h3').textContent = `Sample Answer: ${topicText}`;
+    }
+    
+    // Role Play
+    const rolePlays = [
+      {
+        situation: "You are at a hotel and there's a problem with your room. Speak to the receptionist about the issue.",
+        details: `<p><strong>Things to mention:</strong></p>
+          <ul>
+            <li>Explain what the problem is (e.g., air conditioning not working, noise, etc.)</li>
+            <li>Describe how it's affecting your stay</li>
+            <li>Ask for a solution</li>
+            <li>Respond to what the receptionist offers</li>
+          </ul>`,
+        sampleAnswer: `<h3>Sample Answer: Hotel Problem</h3>
+          <p><strong>You:</strong> Excuse me, I'd like to speak to you about a problem with my room. I'm staying in Room 307.</p>
+          <p><strong>Receptionist:</strong> I'm sorry to hear that, sir/madam. What seems to be the problem?</p>
+          <p><strong>You:</strong> The air conditioning in my room isn't working properly. It makes a loud noise and doesn't cool the room effectively. I checked the settings and tried turning it off and on again, but it's still not functioning correctly.</p>
+          <p><strong>Receptionist:</strong> I apologize for the inconvenience. How is this affecting your stay?</p>
+          <p><strong>You:</strong> Well, it was quite hot last night, so I had trouble sleeping. Also, the noise from the air conditioner is quite disturbing, especially when I'm trying to work or rest.</p>
+          <p><strong>Receptionist:</strong> I understand, and I'm very sorry about this. Would you like our maintenance staff to take a look at it, or would you prefer to change rooms?</p>
+          <p><strong>You:</strong> I'd prefer to change rooms if that's possible. I have an important meeting tomorrow, and I really need to get a good night's sleep tonight.</p>
+          <p><strong>Receptionist:</strong> Of course, I completely understand. We have another room available on the fourth floor with a similar layout. Would you like to take a look at it before moving your belongings?</p>
+          <p><strong>You:</strong> Yes, that would be great. Also, would it be possible to have someone help me with my luggage?</p>
+          <p><strong>Receptionist:</strong> Absolutely. I'll have our bellhop assist you right away. Again, I apologize for the inconvenience, and we'll do everything we can to make the rest of your stay more comfortable.</p>
+          <p><strong>You:</strong> Thank you, I appreciate your help with this matter.</p>`
+      },
+      {
+        situation: "You want to return an item you purchased yesterday because it's faulty. Speak to the shop assistant.",
+        details: `<p><strong>Things to mention:</strong></p>
+          <ul>
+            <li>Describe the item and when you bought it</li>
+            <li>Explain what's wrong with it</li>
+            <li>Say what you would like them to do (refund, replacement, etc.)</li>
+            <li>Respond to the assistant's questions</li>
+          </ul>`,
+        sampleAnswer: `<h3>Sample Answer: Returning a Faulty Item</h3>
+          <p><strong>You:</strong> Excuse me, I'd like to return this laptop that I purchased from your store yesterday.</p>
+          <p><strong>Shop Assistant:</strong> I'm sorry to hear that. Do you have the receipt with you?</p>
+          <p><strong>You:</strong> Yes, here it is. As you can see, I bought it yesterday afternoon.</p>
+          <p><strong>Shop Assistant:</strong> Thank you. Could you tell me what the problem is with the laptop?</p>
+          <p><strong>You:</strong> When I got home and set it up, I noticed that the screen flickers constantly, especially when I'm watching videos or browsing websites with many images. I tried adjusting the display settings, but the problem persists. It's quite distracting and makes it difficult to use the laptop.</p>
+          <p><strong>Shop Assistant:</strong> I understand. That definitely sounds like a technical issue. Have you tried connecting it to an external monitor to see if the problem is with the laptop's display?</p>
+          <p><strong>You:</strong> Yes, I did try that. The external monitor works fine, which confirms that the issue is with the laptop's screen.</p>
+          <p><strong>Shop Assistant:</strong> I see. Would you like us to repair it, replace it with a new one, or would you prefer a refund?</p>
+          <p><strong>You:</strong> I'd prefer a replacement, please. I need a reliable laptop for my work, and I liked this model's specifications.</p>
+          <p><strong>Shop Assistant:</strong> No problem. Let me check if we have the same model in stock... Yes, we do. I'll just need you to fill out this return form, and then I'll get the new laptop for you. We'll also test it before you leave to make sure everything is working properly.</p>
+          <p><strong>You:</strong> That would be great. Thank you for your help and for making this process straightforward.</p>`
+      },
+      {
+        situation: "You're calling to make a restaurant reservation for a special occasion. Speak to the restaurant staff.",
+        details: `<p><strong>Things to mention:</strong></p>
+          <ul>
+            <li>Number of people and when you want to book</li>
+            <li>Mention it's a special occasion (birthday, anniversary, etc.)</li>
+            <li>Ask about special menus or arrangements</li>
+            <li>Confirm the details of your booking</li>
+          </ul>`,
+        sampleAnswer: `<h3>Sample Answer: Restaurant Reservation</h3>
+          <p><strong>You:</strong> Hello, I'd like to make a dinner reservation at your restaurant.</p>
+          <p><strong>Restaurant Staff:</strong> Good morning/afternoon. I'd be happy to help you with that. For which date would you like to make the reservation?</p>
+          <p><strong>You:</strong> I'd like to book a table for next Friday, the 15th, at around 7:30 PM if possible.</p>
+          <p><strong>Restaurant Staff:</strong> Let me check our availability... Yes, we do have tables available at 7:30 PM. How many people will be dining?</p>
+          <p><strong>You:</strong> We'll be a party of six people. Actually, we're celebrating my wife's birthday, so I was hoping for a nice table, perhaps in a quieter area of the restaurant if possible.</p>
+          <p><strong>Restaurant Staff:</strong> Of course, I can reserve one of our corner tables which offers more privacy and a nice view of the garden. And thank you for letting us know it's a birthday celebration. Would you like us to prepare a complimentary birthday dessert with a candle?</p>
+          <p><strong>You:</strong> That would be wonderful, thank you! Do you offer any special menus or packages for celebrations?</p>
+          <p><strong>Restaurant Staff:</strong> Yes, we do have a celebration menu that includes a four-course meal with a glass of champagne for each guest. It's slightly more expensive than our regular menu, but it offers excellent value and is very popular for special occasions.</p>
+          <p><strong>You:</strong> That sounds perfect. Could you tell me a bit more about what's included in the four courses?</p>
+          <p><strong>Restaurant Staff:</strong> Certainly. It includes an appetizer, soup or salad, main course with a choice of three options (beef, fish, or vegetarian), and a dessert. We can email you the detailed menu if you'd like.</p>
+          <p><strong>You:</strong> Yes, please do send me the details. My email is example@email.com. Also, one of our guests has a seafood allergy. Will that be a problem?</p>
+          <p><strong>Restaurant Staff:</strong> Not at all. We'll make a note of the allergy, and our chef can prepare an alternative dish. So to confirm: a table for six people at 7:30 PM next Friday, the 15th, with the celebration menu, noting one seafood allergy, and we'll prepare a birthday dessert. Is there anything else you'd like to add?</p>
+          <p><strong>You:</strong> No, that covers everything. Thank you so much for your help.</p>
+          <p><strong>Restaurant Staff:</strong> You're very welcome. We've sent a confirmation email with all the details. We look forward to welcoming you and your party next Friday. Have a great day!</p>`
+      }
+    ];
+    
+    let currentRolePlayIndex = 0;
+    
+    function nextRolePlay() {
+      currentRolePlayIndex = (currentRolePlayIndex + 1) % rolePlays.length;
+      const rolePlay = rolePlays[currentRolePlayIndex];
+      
+      const cardFront = document.querySelector('.card-front');
+      const cardBack = document.querySelector('.card-back');
+      
+      cardFront.textContent = rolePlay.situation;
+      cardBack.innerHTML = rolePlay.details;
+      cardBack.style.display = 'none';
+      
+      document.querySelector('.card button').textContent = 'Show Details';
+      document.getElementById('roleplay-feedback').innerHTML = '';
+      document.getElementById('roleplay-sample-answer').style.display = 'none';
+      document.getElementById('roleplay-sample-answer').innerHTML = rolePlay.sampleAnswer;
+    }
+    
+    function toggleCardBack(button) {
+      const cardBack = button.previousElementSibling;
+      if (cardBack.style.display === 'none' || !cardBack.style.display) {
+        cardBack.style.display = 'block';
+        button.textContent = 'Hide Details';
+      } else {
+        cardBack.style.display = 'none';
+        button.textContent = 'Show Details';
+      }
+    }
+    
+    // Show/Hide Sample Answers
+    function showSampleAnswer(type) {
+      const sampleAnswer = document.getElementById(`${type}-sample-answer`);
+      if (sampleAnswer.style.display === 'none' || !sampleAnswer.style.display) {
+        sampleAnswer.style.display = 'block';
+      } else {
+        sampleAnswer.style.display = 'none';
+      }
+    }
+    
+    // Timer Functions
+    function startTimer(type) {
+      let seconds = 0;
+      let minutes = 0;
+      const timerElement = document.getElementById(`${type}-timer`);
+      
+      // Clear any existing timer
+      if (window[`${type}TimerInterval`]) {
+        clearInterval(window[`${type}TimerInterval`]);
+      }
+      
+      // Set initial time based on preparation (1 minute)
+      timerElement.textContent = 'Preparation Time: 01:00';
+      seconds = 0;
+      minutes = 1;
+      
+      window[`${type}TimerInterval`] = setInterval(() => {
+        if (seconds === 0) {
+          if (minutes === 0) {
+            // Switch to speaking time or end timer
+            if (timerElement.textContent.includes('Preparation')) {
+              timerElement.textContent = 'Speaking Time: 02:00';
+              minutes = 2;
+              seconds = 0;
+            } else {
+              clearInterval(window[`${type}TimerInterval`]);
+              timerElement.textContent += ' - Time\'s up!';
+              document.getElementById(`${type}-feedback`).innerHTML = '<p>Your time is up! How did you do?</p>';
+            }
+          } else {
+            minutes--;
+            seconds = 59;
+          }
+        } else {
+          seconds--;
+        }
+        
+        // Update display
+        const displayMinutes = minutes.toString().padStart(2, '0');
+        const displaySeconds = seconds.toString().padStart(2, '0');
+        
+        if (timerElement.textContent.includes('Preparation')) {
+          timerElement.textContent = `Preparation Time: ${displayMinutes}:${displaySeconds}`;
+        } else {
+          timerElement.textContent = `Speaking Time: ${displayMinutes}:${displaySeconds}`;
+        }
+      }, 1000);
+    }
+    
+    // Recording Functions
+    function startRecording(type) {
+      if (!('webkitSpeechRecognition' in window)) {
+        document.getElementById(`${type}-feedback`).innerHTML = 
+          '<p class="incorrect">Speech recognition is not supported in your browser. Try Chrome or Edge.</p>';
+        return;
+      }
+      
+      const feedback = document.getElementById(`${type}-feedback`);
+      feedback.innerHTML = '<p>Listening to your speech...</p>';
+      
+      const recognition = new webkitSpeechRecognition();
+      recognition.lang = 'en-US';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      
+      let finalTranscript = '';
+      
+      recognition.onresult = function(event) {
+        let interimTranscript = '';
+        
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+        
+        feedback.innerHTML = `
+          <p><strong>Your speech:</strong></p>
+          <p>${finalTranscript}</p>
+          <p><em>${interimTranscript}</em></p>
+        `;
+        
+        // Provide pronunciation feedback
+        if (type === 'pronunciation') {
+          const currentPair = pronunciationPairs[currentPairIndex].split(' / ');
+          let pronunciationFeedback = '';
+          
+          // Simple check for containing the words
+          if (finalTranscript.toLowerCase().includes(currentPair[0]) || 
+              finalTranscript.toLowerCase().includes(currentPair[1])) {
+            
+            if (finalTranscript.toLowerCase().includes(currentPair[0]) && 
+                finalTranscript.toLowerCase().includes(currentPair[1])) {
+              pronunciationFeedback = `<p class="correct">Good job distinguishing between "${currentPair[0]}" and "${currentPair[1]}"!</p>`;
+            } else if (finalTranscript.toLowerCase().includes(currentPair[0])) {
+              pronunciationFeedback = `<p class="correct">Good pronunciation of "${currentPair[0]}"!</p>`;
+            } else {
+              pronunciationFeedback = `<p class="correct">Good pronunciation of "${currentPair[1]}"!</p>`;
+            }
+          } else {
+            pronunciationFeedback = `<p class="incorrect">Try again. Focus on the difference between "${currentPair[0]}" and "${currentPair[1]}".</p>`;
+          }
+          
+          feedback.innerHTML += pronunciationFeedback;
+        }
+      };
+      
+      recognition.onerror = function(event) {
+        feedback.innerHTML = `<p class="incorrect">Error occurred in recognition: ${event.error}</p>`;
+      };
+      
+      recognition.onend = function() {
+        feedback.innerHTML = `
+          <p><strong>Your speech:</strong></p>
+          <p>${finalTranscript}</p>
+          <p class="correct">Recording finished. Remember to check for:</p>
+          <ul>
+            <li>Clear pronunciation</li>
+            <li>Appropriate vocabulary</li>
+            <li>Grammatical accuracy</li>
+            <li>Fluency and coherence</li>
+          </ul>
+        `;
+        
+        // Additional pronunciation feedback
+        if (type === 'pronunciation') {
+          const currentPair = pronunciationPairs[currentPairIndex].split(' / ');
+          let pronunciationFeedback = '';
+          
+          // Simple check for containing the words
+          if (finalTranscript.toLowerCase().includes(currentPair[0]) || 
+              finalTranscript.toLowerCase().includes(currentPair[1])) {
+            
+            if (finalTranscript.toLowerCase().includes(currentPair[0]) && 
+                finalTranscript.toLowerCase().includes(currentPair[1])) {
+              pronunciationFeedback = `<p class="correct">Good job distinguishing between "${currentPair[0]}" and "${currentPair[1]}"!</p>`;
+            } else if (finalTranscript.toLowerCase().includes(currentPair[0])) {
+              pronunciationFeedback = `<p class="correct">Good pronunciation of "${currentPair[0]}"!</p>`;
+            } else {
+              pronunciationFeedback = `<p class="correct">Good pronunciation of "${currentPair[1]}"!</p>`;
+            }
+          } else {
+            pronunciationFeedback = `<p class="incorrect">Try again. Focus on the difference between "${currentPair[0]}" and "${currentPair[1]}".</p>`;
+          }
+          
+          feedback.innerHTML += pronunciationFeedback;
+        }
+      };
+      
+      recognition.start();
+      
+      // Stop recording after 2 minutes
+      setTimeout(() => {
+        recognition.stop();
+      }, 120000);
+    }
+  </script>
+</body>
+</html>

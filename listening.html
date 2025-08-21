@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESL Listening Practice</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6fa; margin: 0; line-height: 1.6; }
+    .container { max-width: 800px; margin: 40px auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); padding: 32px; }
+    h1, h2, h3 { color: #2c3e50; }
+    .exercise { margin-bottom: 30px; background: #f8f9fa; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    button { padding: 12px 25px; font-size: 1em; border-radius: 6px; border: none; background: #4f8cff; color: #fff; cursor: pointer; transition: all 0.2s; margin-right: 10px; }
+    button:hover { background: #3570d4; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .feedback { margin-top: 16px; font-weight: bold; padding: 10px; border-radius: 4px; }
+    .navigation { margin-top: 30px; text-align: center; padding-top: 20px; border-top: 1px solid #eee; }
+    .navigation a { display: inline-block; margin: 0 10px; text-decoration: none; color: #4f8cff; font-weight: bold; transition: color 0.2s; }
+    .navigation a:hover { color: #3570d4; }
+    .question { margin-bottom: 20px; padding: 10px; border-radius: 4px; background: #f0f4f8; }
+    .options label { display: block; margin: 8px 0; padding: 8px; border-radius: 4px; transition: background-color 0.2s; }
+    .options label:hover { background-color: #e8eef7; }
+    .correct { color: #28a745; font-weight: bold; }
+    .incorrect { color: #dc3545; font-weight: bold; }
+    .audio-player { margin: 20px 0; padding: 15px; border-radius: 8px; background: #eef1f8; display: flex; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .audio-control { margin-right: 15px; }
+    .progress-container { flex-grow: 1; height: 8px; background: #ccc; border-radius: 4px; position: relative; }
+    .progress-bar { position: absolute; height: 100%; background: #4f8cff; border-radius: 4px; width: 0; }
+    .time-display { margin-left: 15px; font-size: 0.9em; min-width: 80px; text-align: right; }
+    .transcript { margin-top: 20px; padding: 15px; background: #f5f5f5; border-left: 4px solid #4f8cff; display: none; }
+    .show-transcript { background: #6c757d; margin-top: 10px; }
+    .show-transcript:hover { background: #5a6268; }
+    .dictation-input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; margin-top: 15px; font-family: inherit; }
+    .gap-fill { margin: 20px 0; line-height: 2; }
+    .gap { border-bottom: 2px solid #4f8cff; padding: 0 5px; min-width: 100px; display: inline-block; }
+    .input-gap { width: 100px; padding: 5px; border: 1px solid #ccc; border-radius: 4px; }
+    .sample-answer { display: none; margin-top: 20px; padding: 15px; background: #e8f4fd; border-radius: 8px; border-left: 4px solid #4f8cff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ESL Listening Practice</h1>
+    
+    <div class="exercise">
+      <h2>Exercise 1: Short Conversation</h2>
+      
+      <div class="audio-player">
+        <div class="audio-control">
+          <button onclick="playAudio('conversation1')">Play</button>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-conversation1"></div>
+        </div>
+        <div class="time-display" id="time-conversation1">0:00 / 0:00</div>
+      </div>
+      
+      <audio id="conversation1" onended="audioEnded('conversation1')" ontimeupdate="updateProgress('conversation1')">
+        <!-- Use speech synthesis instead of audio file -->
+        Your browser does not support the audio element.
+      </audio>
+      
+      <div class="questions">
+        <div class="question">
+          <p>1. What time is the woman's appointment?</p>
+          <div class="options">
+            <label><input type="radio" name="q1" value="a"> a) 9:30 AM</label>
+            <label><input type="radio" name="q1" value="b"> b) 10:00 AM</label>
+            <label><input type="radio" name="q1" value="c"> c) 10:30 AM</label>
+            <label><input type="radio" name="q1" value="d"> d) 11:00 AM</label>
+          </div>
+        </div>
+        
+        <div class="question">
+          <p>2. Where does the conversation take place?</p>
+          <div class="options">
+            <label><input type="radio" name="q2" value="a"> a) At a doctor's office</label>
+            <label><input type="radio" name="q2" value="b"> b) At a restaurant</label>
+            <label><input type="radio" name="q2" value="c"> c) At a hair salon</label>
+            <label><input type="radio" name="q2" value="d"> d) At a dentist's office</label>
+          </div>
+        </div>
+        
+        <div class="question">
+          <p>3. What does the woman need to bring?</p>
+          <div class="options">
+            <label><input type="radio" name="q3" value="a"> a) Her medical records</label>
+            <label><input type="radio" name="q3" value="b"> b) Her insurance card</label>
+            <label><input type="radio" name="q3" value="c"> c) A form of ID</label>
+            <label><input type="radio" name="q3" value="d"> d) All of the above</label>
+          </div>
+        </div>
+      </div>
+      
+      <button class="show-transcript" onclick="toggleTranscript('transcript1')">Show Transcript</button>
+      <div class="transcript" id="transcript1">
+        <p><strong>Receptionist:</strong> Good morning, Central Medical Clinic. How can I help you?</p>
+        <p><strong>Woman:</strong> Hi, I'd like to make an appointment to see Dr. Johnson.</p>
+        <p><strong>Receptionist:</strong> Certainly. Are you a new patient or have you been here before?</p>
+        <p><strong>Woman:</strong> I'm a new patient.</p>
+        <p><strong>Receptionist:</strong> Alright, we have an opening tomorrow at 10:30 AM. Would that work for you?</p>
+        <p><strong>Woman:</strong> Yes, that would be perfect.</p>
+        <p><strong>Receptionist:</strong> Great. Could I have your name please?</p>
+        <p><strong>Woman:</strong> It's Sarah Miller.</p>
+        <p><strong>Receptionist:</strong> Thank you, Ms. Miller. Since you're a new patient, please bring your medical records, insurance card, and a form of ID. Also, please arrive 15 minutes early to fill out some paperwork.</p>
+        <p><strong>Woman:</strong> I'll do that. Thank you very much.</p>
+        <p><strong>Receptionist:</strong> You're welcome. We'll see you tomorrow at 10:30.</p>
+      </div>
+      
+      <button onclick="checkExercise1()">Check Answers</button>
+      <button onclick="showSampleAnswer('exercise1')">Show Answer Key</button>
+      <div id="exercise1-feedback" class="feedback"></div>
+      <div id="exercise1-sample-answer" class="sample-answer">
+        <h3>Answer Key:</h3>
+        <ol>
+          <li>c) 10:30 AM - The receptionist states "We'll see you tomorrow at 10:30."</li>
+          <li>a) At a doctor's office - The woman calls "Central Medical Clinic" to see "Dr. Johnson".</li>
+          <li>d) All of the above - The receptionist says "bring your medical records, insurance card, and a form of ID."</li>
+        </ol>
+      </div>
+    </div>
+    
+    <div class="exercise">
+      <h2>Exercise 2: Gap Fill Listening</h2>
+      
+      <div class="audio-player">
+        <div class="audio-control">
+          <button onclick="playAudio('lecture1')">Play</button>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-lecture1"></div>
+        </div>
+        <div class="time-display" id="time-lecture1">0:00 / 0:00</div>
+      </div>
+      
+      <audio id="lecture1" onended="audioEnded('lecture1')" ontimeupdate="updateProgress('lecture1')">
+        <!-- Use speech synthesis instead of audio file -->
+        Your browser does not support the audio element.
+      </audio>
+      
+      <p>Fill in the gaps with the words you hear:</p>
+      
+      <div class="gap-fill">
+        <p>Today's lecture is about the <input type="text" class="input-gap" data-answer="effects"> of climate change on global <input type="text" class="input-gap" data-answer="agriculture">. As temperatures <input type="text" class="input-gap" data-answer="rise">, many regions are experiencing <input type="text" class="input-gap" data-answer="unpredictable"> weather patterns.</p>
+        
+        <p>Scientists predict that some areas will receive <input type="text" class="input-gap" data-answer="less"> rainfall, while others will face <input type="text" class="input-gap" data-answer="flooding"> and severe storms. These changes will <input type="text" class="input-gap" data-answer="significantly"> impact crop <input type="text" class="input-gap" data-answer="yields"> around the world.</p>
+        
+        <p>Farmers in developing countries are <input type="text" class="input-gap" data-answer="particularly"> vulnerable because they often lack the <input type="text" class="input-gap" data-answer="resources"> to adapt to changing conditions.</p>
+      </div>
+      
+      <button class="show-transcript" onclick="toggleTranscript('transcript2')">Show Transcript</button>
+      <div class="transcript" id="transcript2">
+        <p>Today's lecture is about the effects of climate change on global agriculture. As temperatures rise, many regions are experiencing unpredictable weather patterns.</p>
+        <p>Scientists predict that some areas will receive less rainfall, while others will face flooding and severe storms. These changes will significantly impact crop yields around the world.</p>
+        <p>Farmers in developing countries are particularly vulnerable because they often lack the resources to adapt to changing conditions.</p>
+      </div>
+      
+      <button onclick="checkExercise2()">Check Answers</button>
+      <button onclick="showSampleAnswer('exercise2')">Show Answer Key</button>
+      <div id="exercise2-feedback" class="feedback"></div>
+      <div id="exercise2-sample-answer" class="sample-answer">
+        <h3>Answer Key:</h3>
+        <p>Today's lecture is about the <strong>effects</strong> of climate change on global <strong>agriculture</strong>. As temperatures <strong>rise</strong>, many regions are experiencing <strong>unpredictable</strong> weather patterns.</p>
+        
+        <p>Scientists predict that some areas will receive <strong>less</strong> rainfall, while others will face <strong>flooding</strong> and severe storms. These changes will <strong>significantly</strong> impact crop <strong>yields</strong> around the world.</p>
+        
+        <p>Farmers in developing countries are <strong>particularly</strong> vulnerable because they often lack the <strong>resources</strong> to adapt to changing conditions.</p>
+      </div>
+    </div>
+    
+    <div class="exercise">
+      <h2>Exercise 3: Dictation</h2>
+      
+      <div class="audio-player">
+        <div class="audio-control">
+          <button onclick="playAudio('dictation1')">Play</button>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-dictation1"></div>
+        </div>
+        <div class="time-display" id="time-dictation1">0:00 / 0:00</div>
+      </div>
+      
+      <audio id="dictation1" onended="audioEnded('dictation1')" ontimeupdate="updateProgress('dictation1')">
+        <!-- Use speech synthesis instead of audio file -->
+        Your browser does not support the audio element.
+      </audio>
+      
+      <p><strong>Instructions:</strong> Listen to the audio and write exactly what you hear. You can play the audio up to 3 times.</p>
+      
+      <textarea class="dictation-input" id="dictation-text" placeholder="Type what you hear..."></textarea>
+      
+      <button class="show-transcript" onclick="toggleTranscript('transcript3')">Show Answer</button>
+      <div class="transcript" id="transcript3">
+        <p>The most important part of communication is listening. Many people think communication is about speaking, but understanding others is equally valuable. When we truly listen, we show respect and build stronger relationships.</p>
+      </div>
+      
+      <button onclick="checkDictation()">Check Dictation</button>
+      <button class="show-transcript" onclick="toggleTranscript('transcript3')">Show Answer</button>
+      <div id="exercise3-feedback" class="feedback"></div>
+    </div>
+    
+    <div class="exercise">
+      <h2>Exercise 4: Long Lecture</h2>
+      
+      <div class="audio-player">
+        <div class="audio-control">
+          <button onclick="playAudio('lecture2')">Play</button>
+        </div>
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-lecture2"></div>
+        </div>
+        <div class="time-display" id="time-lecture2">0:00 / 0:00</div>
+      </div>
+      
+      <audio id="lecture2" onended="audioEnded('lecture2')" ontimeupdate="updateProgress('lecture2')">
+        <!-- Use speech synthesis instead of audio file -->
+        Your browser does not support the audio element.
+      </audio>
+      
+      <div class="questions">
+        <div class="question">
+          <p>1. What is the main topic of the lecture?</p>
+          <div class="options">
+            <label><input type="radio" name="l1" value="a"> a) Marine biology</label>
+            <label><input type="radio" name="l1" value="b"> b) Ocean pollution</label>
+            <label><input type="radio" name="l1" value="c"> c) Renewable energy</label>
+            <label><input type="radio" name="l1" value="d"> d) Climate change</label>
+          </div>
+        </div>
+        
+        <div class="question">
+          <p>2. According to the lecturer, what percentage of the world's oxygen comes from marine plants?</p>
+          <div class="options">
+            <label><input type="radio" name="l2" value="a"> a) Approximately 30%</label>
+            <label><input type="radio" name="l2" value="b"> b) Approximately 50%</label>
+            <label><input type="radio" name="l2" value="c"> c) Approximately 70%</label>
+            <label><input type="radio" name="l2" value="d"> d) Approximately 90%</label>
+          </div>
+        </div>
+        
+        <div class="question">
+          <p>3. What is NOT mentioned as a threat to ocean ecosystems?</p>
+          <div class="options">
+            <label><input type="radio" name="l3" value="a"> a) Plastic pollution</label>
+            <label><input type="radio" name="l3" value="b"> b) Overfishing</label>
+            <label><input type="radio" name="l3" value="c"> c) Tourism</label>
+            <label><input type="radio" name="l3" value="d"> d) Ocean acidification</label>
+          </div>
+        </div>
+        
+        <div class="question">
+          <p>4. What solution does the lecturer suggest for reducing plastic pollution?</p>
+          <div class="options">
+            <label><input type="radio" name="l4" value="a"> a) Banning all plastic products</label>
+            <label><input type="radio" name="l4" value="b"> b) Using biodegradable alternatives</label>
+            <label><input type="radio" name="l4" value="c"> c) Recycling more efficiently</label>
+            <label><input type="radio" name="l4" value="d"> d) All of the above</label>
+          </div>
+        </div>
+        
+        <div class="question">
+          <p>5. What is the lecturer's attitude toward the future of ocean conservation?</p>
+          <div class="options">
+            <label><input type="radio" name="l5" value="a"> a) Extremely pessimistic</label>
+            <label><input type="radio" name="l5" value="b"> b) Slightly concerned</label>
+            <label><input type="radio" name="l5" value="c"> c) Cautiously optimistic</label>
+            <label><input type="radio" name="l5" value="d"> d) Overly confident</label>
+          </div>
+        </div>
+      </div>
+      
+      <button class="show-transcript" onclick="toggleTranscript('transcript4')">Show Transcript</button>
+      <div class="transcript" id="transcript4">
+        <p>Good morning everyone. Today's lecture is about ocean pollution and its impact on marine ecosystems. The ocean covers more than 70% of our planet's surface and is home to an incredible diversity of life. It also plays a crucial role in regulating our climate and provides approximately 50% of the world's oxygen through marine plants.</p>
+        <p>Unfortunately, human activities are causing severe damage to ocean ecosystems. One of the most visible problems is plastic pollution. Every year, millions of tons of plastic waste enter our oceans, harming marine life through entanglement and ingestion. Microplastics, which are tiny plastic particles less than 5mm in size, are particularly concerning because they can enter the food chain and potentially impact human health.</p>
+        <p>Another significant threat is ocean acidification, which occurs when the ocean absorbs carbon dioxide from the atmosphere, causing a decrease in pH levels. This makes it difficult for shell-forming organisms like corals and mollusks to build and maintain their shells. Overfishing is also depleting fish populations at an alarming rate, disrupting marine food webs and threatening the livelihoods of millions of people who depend on fishing.</p>
+        <p>So what can we do about these problems? There are several approaches to reducing ocean pollution. These include using biodegradable alternatives to plastic, improving waste management systems, and recycling more efficiently. International cooperation is essential for addressing these issues effectively.</p>
+        <p>While the challenges are significant, I remain cautiously optimistic about the future of ocean conservation. Public awareness is growing, and many countries are implementing stricter regulations on waste disposal and fishing practices. With continued effort and innovation, we can protect our oceans for future generations.</p>
+      </div>
+      
+      <button onclick="checkExercise4()">Check Answers</button>
+      <button onclick="showSampleAnswer('exercise4')">Show Answer Key</button>
+      <div id="exercise4-feedback" class="feedback"></div>
+      <div id="exercise4-sample-answer" class="sample-answer">
+        <h3>Answer Key:</h3>
+        <ol>
+          <li>b) Ocean pollution - The lecturer starts by saying "Today's lecture is about ocean pollution and its impact on marine ecosystems."</li>
+          <li>b) Approximately 50% - The lecturer states the ocean "provides approximately 50% of the world's oxygen through marine plants."</li>
+          <li>c) Tourism - The three threats mentioned are plastic pollution, ocean acidification, and overfishing. Tourism is not mentioned.</li>
+          <li>d) All of the above - The lecturer mentions "using biodegradable alternatives to plastic, improving waste management systems, and recycling more efficiently."</li>
+          <li>c) Cautiously optimistic - The lecturer explicitly states "I remain cautiously optimistic about the future of ocean conservation."</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="navigation">
+      <a href="index.html">Home</a> | 
+      <a href="writing.html">Writing</a> | 
+      <a href="reading.html">Reading</a> | 
+      <a href="speaking.html">Speaking</a>
+    </div>
+  </div>
+
+  <script>
+    // Audio playback functions
+    let activeAudioId = null;
+    let progressInterval = null;
+    
+    function playAudio(id) {
+      const audio = document.getElementById(id);
+      
+      // If this is the active audio, toggle play/pause
+      if (activeAudioId === id) {
+        if (speechSynthesis.speaking) {
+          if (speechSynthesis.paused) {
+            speechSynthesis.resume();
+            updateButtonText(id, 'Pause');
+          } else {
+            speechSynthesis.pause();
+            updateButtonText(id, 'Play');
+          }
+        } else {
+          // If speech has ended but we're still showing as active, restart it
+          speakAudioContent(id);
+          updateButtonText(id, 'Pause');
+        }
+      } else {
+        // Stop any currently playing audio
+        stopAllAudio();
+        
+        // Start playing the new audio
+        speakAudioContent(id);
+        activeAudioId = id;
+        updateButtonText(id, 'Pause');
+      }
+    }
+    
+    function speakAudioContent(id) {
+      switch(id) {
+        case 'conversation1':
+          const conversationText = document.getElementById('transcript1').textContent;
+          speakText(conversationText, id);
+          break;
+        case 'lecture1':
+          const lectureText1 = document.getElementById('transcript2').textContent;
+          speakText(lectureText1, id);
+          break;
+        case 'dictation1':
+          const dictationText = "The most important part of communication is listening. Many people think communication is about speaking, but understanding others is equally valuable. When we truly listen, we show respect and build stronger relationships.";
+          speakText(dictationText, id);
+          break;
+        case 'lecture2':
+          const lectureText2 = document.getElementById('transcript4').textContent;
+          speakText(lectureText2, id);
+          break;
+      }
+    }
+    
+    function stopAllAudio() {
+      // Cancel any ongoing speech
+      speechSynthesis.cancel();
+      
+      // Clear any active intervals
+      if (progressInterval) {
+        clearInterval(progressInterval);
+        progressInterval = null;
+      }
+      
+      // Reset all audio buttons
+      document.querySelectorAll('button[onclick^="playAudio"]').forEach(button => {
+        button.textContent = 'Play';
+      });
+      
+      // Reset active audio ID
+      if (activeAudioId) {
+        const audio = document.getElementById(activeAudioId);
+        Object.defineProperty(audio, 'currentTime', { value: 0 });
+        updateProgress(activeAudioId);
+        activeAudioId = null;
+      }
+    }
+    
+    function updateButtonText(id, text) {
+      const button = document.querySelector(`button[onclick="playAudio('${id}')"]`);
+      if (button) {
+        button.textContent = text;
+      }
+    }
+    
+    function audioEnded(id) {
+      updateButtonText(id, 'Play');
+      activeAudioId = null;
+    }
+    
+    function updateProgress(id) {
+      const audio = document.getElementById(id);
+      const progressBar = document.getElementById(`progress-${id}`);
+      const timeDisplay = document.getElementById(`time-${id}`);
+      
+      const percentage = (audio.currentTime / audio.duration) * 100;
+      progressBar.style.width = `${percentage}%`;
+      
+      const currentMinutes = Math.floor(audio.currentTime / 60);
+      const currentSeconds = Math.floor(audio.currentTime % 60);
+      const totalMinutes = Math.floor(audio.duration / 60) || 0;
+      const totalSeconds = Math.floor(audio.duration % 60) || 0;
+      
+      timeDisplay.textContent = `${currentMinutes}:${currentSeconds.toString().padStart(2, '0')} / ${totalMinutes}:${totalSeconds.toString().padStart(2, '0')}`;
+    }
+    
+    // Toggle transcript visibility
+    function toggleTranscript(id) {
+      const transcript = document.getElementById(id);
+      const button = document.querySelector(`button[onclick="toggleTranscript('${id}')"]`);
+      
+      if (transcript.style.display === 'none' || !transcript.style.display) {
+        transcript.style.display = 'block';
+        button.textContent = button.textContent.replace('Show', 'Hide');
+      } else {
+        transcript.style.display = 'none';
+        button.textContent = button.textContent.replace('Hide', 'Show');
+      }
+    }
+    
+    // Show sample answer
+    function showSampleAnswer(id) {
+      const sampleAnswer = document.getElementById(`${id}-sample-answer`);
+      if (sampleAnswer.style.display === 'none' || !sampleAnswer.style.display) {
+        sampleAnswer.style.display = 'block';
+      } else {
+        sampleAnswer.style.display = 'none';
+      }
+    }
+    
+    // Exercise 1: Short Conversation
+    function checkExercise1() {
+      const answers = {
+        q1: "c", // 10:30 AM
+        q2: "a", // doctor's office
+        q3: "d"  // all of the above
+      };
+      
+      let score = 0;
+      let feedback = "";
+      
+      for (let i = 1; i <= 3; i++) {
+        const selectedOption = document.querySelector(`input[name=q${i}]:checked`);
+        
+        if (selectedOption) {
+          if (selectedOption.value === answers[`q${i}`]) {
+            score++;
+            feedback += `<p>Question ${i}: <span class="correct">Correct!</span></p>`;
+          } else {
+            feedback += `<p>Question ${i}: <span class="incorrect">Incorrect.</span></p>`;
+          }
+        } else {
+          feedback += `<p>Question ${i}: <span class="incorrect">Not answered.</span></p>`;
+        }
+      }
+      
+      document.getElementById('exercise1-feedback').innerHTML = `Your score: ${score}/3<br>${feedback}`;
+    }
+    
+    // Exercise 2: Gap Fill
+    function checkExercise2() {
+      const inputs = document.querySelectorAll('.input-gap');
+      let correct = 0;
+      let feedback = "";
+      
+      inputs.forEach((input, index) => {
+        const userAnswer = input.value.trim().toLowerCase();
+        const correctAnswer = input.getAttribute('data-answer').toLowerCase();
+        
+        if (userAnswer === correctAnswer) {
+          input.style.backgroundColor = '#d4edda';
+          input.style.borderColor = '#c3e6cb';
+          correct++;
+          feedback += `<p>Gap ${index + 1}: <span class="correct">Correct!</span></p>`;
+        } else {
+          input.style.backgroundColor = '#f8d7da';
+          input.style.borderColor = '#f5c6cb';
+          feedback += `<p>Gap ${index + 1}: <span class="incorrect">Incorrect. The correct answer is "${correctAnswer}".</span></p>`;
+        }
+      });
+      
+      document.getElementById('exercise2-feedback').innerHTML = `Your score: ${correct}/${inputs.length}<br>${feedback}`;
+    }
+    
+    // Exercise 3: Dictation
+    function checkDictation() {
+      const userText = document.getElementById('dictation-text').value.trim().toLowerCase();
+      const correctText = "The most important part of communication is listening. Many people think communication is about speaking, but understanding others is equally valuable. When we truly listen, we show respect and build stronger relationships.".toLowerCase();
+      
+      // Simple string similarity calculation
+      let similarity = 0;
+      const userWords = userText.split(/\s+/);
+      const correctWords = correctText.split(/\s+/);
+      
+      for (let i = 0; i < userWords.length; i++) {
+        if (i < correctWords.length && userWords[i] === correctWords[i]) {
+          similarity++;
+        }
+      }
+      
+      const score = Math.round((similarity / correctWords.length) * 100);
+      
+      let feedback = `<p>Your dictation accuracy: ${score}%</p>`;
+      
+      if (score >= 90) {
+        feedback += `<p class="correct">Excellent job! Your dictation is very accurate.</p>`;
+      } else if (score >= 70) {
+        feedback += `<p class="correct">Good work! You captured most of the text correctly.</p>`;
+      } else if (score >= 50) {
+        feedback += `<p>Keep practicing. Try listening more carefully to the details.</p>`;
+      } else {
+        feedback += `<p class="incorrect">You missed quite a bit. Try listening to the audio again.</p>`;
+      }
+      
+      document.getElementById('exercise3-feedback').innerHTML = feedback;
+    }
+    
+    // Exercise 4: Long Lecture
+    function checkExercise4() {
+      const answers = {
+        l1: "b", // Ocean pollution
+        l2: "b", // Approximately 50%
+        l3: "c", // Tourism
+        l4: "d", // All of the above
+        l5: "c"  // Cautiously optimistic
+      };
+      
+      let score = 0;
+      let feedback = "";
+      
+      for (let i = 1; i <= 5; i++) {
+        const selectedOption = document.querySelector(`input[name=l${i}]:checked`);
+        
+        if (selectedOption) {
+          if (selectedOption.value === answers[`l${i}`]) {
+            score++;
+            feedback += `<p>Question ${i}: <span class="correct">Correct!</span></p>`;
+          } else {
+            feedback += `<p>Question ${i}: <span class="incorrect">Incorrect.</span></p>`;
+          }
+        } else {
+          feedback += `<p>Question ${i}: <span class="incorrect">Not answered.</span></p>`;
+        }
+      }
+      
+      document.getElementById('exercise4-feedback').innerHTML = `Your score: ${score}/5<br>${feedback}`;
+    }
+    
+    // Text-to-speech synthesis for the dictation exercise (demonstration)
+    function speakDictationText() {
+      if ('speechSynthesis' in window) {
+        const text = "The most important part of communication is listening. Many people think communication is about speaking, but understanding others is equally valuable. When we truly listen, we show respect and build stronger relationships.";
+        speakText(text, 'dictation1');
+      }
+    }
+    
+    // Initialize everything when the page loads
+    window.onload = function() {
+      // Set default durations for progress bars
+      simulateAudioDurations();
+    };
+    
+    // General function to speak any text
+    function speakText(text, audioId) {
+      if ('speechSynthesis' in window) {
+        // Cancel any ongoing speech
+        speechSynthesis.cancel();
+        
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.9; // Slightly slower than normal
+        
+        // When speech ends, trigger the audio's onended event
+        utterance.onend = function() {
+          const audio = document.getElementById(audioId);
+          audio.dispatchEvent(new Event('ended'));
+          activeAudioId = null;
+          if (progressInterval) {
+            clearInterval(progressInterval);
+            progressInterval = null;
+          }
+        };
+        
+        // Start speaking
+        speechSynthesis.speak(utterance);
+        
+        // Simulate progress updates
+        simulateAudioProgress(audioId, text.length * 50); // Rough estimate of duration based on text length
+      }
+    }
+    
+    // Simulate audio durations for the progress bars
+    function simulateAudioDurations() {
+      const audioDurations = {
+        'conversation1': 60, // 1 minute for conversation
+        'lecture1': 30,      // 30 seconds for climate lecture
+        'dictation1': 20,    // 20 seconds for dictation
+        'lecture2': 90       // 1.5 minutes for ocean lecture
+      };
+      
+      Object.keys(audioDurations).forEach(id => {
+        const audio = document.getElementById(id);
+        Object.defineProperty(audio, 'duration', { value: audioDurations[id] });
+        updateProgress(id);
+      });
+    }
+    
+    // Simulate audio progress
+    function simulateAudioProgress(audioId, duration) {
+      const audio = document.getElementById(audioId);
+      const startTime = Date.now();
+      
+      // Clear any existing interval
+      if (progressInterval) {
+        clearInterval(progressInterval);
+      }
+      
+      // Create new interval for progress updates
+      progressInterval = setInterval(() => {
+        if (speechSynthesis.paused) {
+          return; // Don't update progress while paused
+        }
+        
+        const elapsed = (Date.now() - startTime) / 1000;
+        Object.defineProperty(audio, 'currentTime', { value: elapsed });
+        updateProgress(audioId);
+        
+        if (elapsed >= audio.duration || !speechSynthesis.speaking) {
+          clearInterval(progressInterval);
+          progressInterval = null;
+          
+          // If we've reached the end, reset
+          if (elapsed >= audio.duration && speechSynthesis.speaking) {
+            speechSynthesis.cancel();
+            audioEnded(audioId);
+          }
+        }
+      }, 100);
+    }
+    
+    // Handle page visibility changes
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden) {
+        // Page is hidden (minimized or changed tab)
+        if (speechSynthesis.speaking) {
+          speechSynthesis.pause();
+          if (activeAudioId) {
+            updateButtonText(activeAudioId, 'Play');
+          }
+        }
+      } else {
+        // Page is visible again
+        if (speechSynthesis.paused && activeAudioId) {
+          // Don't auto-resume, but keep the state consistent
+          updateButtonText(activeAudioId, 'Play');
+        }
+      }
+    });
+    
+    // Handle page unload to clean up
+    window.addEventListener('beforeunload', function() {
+      if (speechSynthesis.speaking) {
+        speechSynthesis.cancel();
+      }
+    });
+  </script>
+</body>
+</html>

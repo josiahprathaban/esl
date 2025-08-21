@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESL Writing Practice</title>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6fa; margin: 0; line-height: 1.6; color: #333; }
+    .container { max-width: 800px; margin: 40px auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 15px rgba(0,0,0,0.08); padding: 32px; }
+    h1, h2 { color: #2c3e50; }
+    h1 { text-align: center; margin-bottom: 30px; font-size: 2.2em; }
+    .exercise { margin-bottom: 35px; background: #f8f9fa; padding: 25px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+    .blank-input { width: 120px; padding: 8px; margin: 0 5px; border: 1px solid #ccc; border-radius: 6px; font-size: 1em; transition: all 0.3s; }
+    .blank-input:focus { border-color: #4f8cff; box-shadow: 0 0 5px rgba(79,140,255,0.3); outline: none; }
+    button { padding: 12px 25px; font-size: 1em; border-radius: 6px; border: none; background: #4f8cff; color: #fff; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 5px rgba(79,140,255,0.3); }
+    button:hover { background: #3570d4; transform: translateY(-2px); }
+    .feedback { margin-top: 20px; font-weight: bold; padding: 15px; border-radius: 6px; }
+    .word-bank { background: #e8f4fd; padding: 20px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .word { display: inline-block; margin: 8px; padding: 8px 12px; background: #fff; border: 1px solid #ddd; border-radius: 6px; transition: all 0.2s; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .word:hover { transform: translateY(-2px); box-shadow: 0 3px 6px rgba(0,0,0,0.1); }
+    .navigation { margin-top: 40px; text-align: center; padding-top: 20px; border-top: 1px solid #eee; }
+    .navigation a { display: inline-block; margin: 0 15px; text-decoration: none; color: #4f8cff; font-weight: 600; transition: all 0.2s; }
+    .navigation a:hover { color: #3570d4; transform: translateY(-2px); }
+    textarea { width: 100%; min-height: 250px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 1em; transition: all 0.3s; }
+    textarea:focus { border-color: #4f8cff; box-shadow: 0 0 8px rgba(79,140,255,0.3); outline: none; }
+    .correct { color: #28a745; background-color: #d4edda; padding: 10px; border-radius: 6px; display: block; }
+    .incorrect { color: #dc3545; background-color: #f8d7da; padding: 10px; border-radius: 6px; display: block; }
+    .sample-answer { margin-top: 20px; padding: 15px; background: #e8f4fd; border-radius: 8px; display: none; }
+    .sample-answer h3 { margin-top: 0; color: #2c3e50; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>English Writing Practice</h1>
+    
+    <div class="exercise">
+      <h2>Exercise 1: Fill in the Blanks</h2>
+      <div class="word-bank">
+        <strong>Word Bank:</strong>
+        <div class="word" onclick="insertWord(this)">consequences</div>
+        <div class="word" onclick="insertWord(this)">essential</div>
+        <div class="word" onclick="insertWord(this)">environment</div>
+        <div class="word" onclick="insertWord(this)">resources</div>
+        <div class="word" onclick="insertWord(this)">sustainable</div>
+        <div class="word" onclick="insertWord(this)">development</div>
+        <div class="word" onclick="insertWord(this)">industrial</div>
+        <div class="word" onclick="insertWord(this)">economic</div>
+        <div class="word" onclick="insertWord(this)">pollution</div>
+        <div class="word" onclick="insertWord(this)">population</div>
+      </div>
+      
+      <p>Climate change is one of the most serious challenges facing our <input type="text" class="blank-input" data-answer="environment"> today. The rapid <input type="text" class="blank-input" data-answer="industrial"> growth of the past century has led to an increase in <input type="text" class="blank-input" data-answer="pollution"> levels worldwide. As the world <input type="text" class="blank-input" data-answer="population"> continues to grow, natural <input type="text" class="blank-input" data-answer="resources"> are becoming increasingly scarce. It is <input type="text" class="blank-input" data-answer="essential"> that we adopt more <input type="text" class="blank-input" data-answer="sustainable"> practices to minimize the negative <input type="text" class="blank-input" data-answer="consequences"> of human activity. Governments should prioritize <input type="text" class="blank-input" data-answer="economic"> policies that balance <input type="text" class="blank-input" data-answer="development"> with environmental protection.</p>
+      
+      <button onclick="checkExercise1()">Check Answers</button>
+      <button onclick="showSampleAnswer('exercise1')">Show Complete Paragraph</button>
+      <div id="exercise1-feedback" class="feedback"></div>
+      
+      <div id="exercise1-sample-answer" class="sample-answer">
+        <h3>Complete Paragraph:</h3>
+        <p>Climate change is one of the most serious challenges facing our <strong>environment</strong> today. The rapid <strong>industrial</strong> growth of the past century has led to an increase in <strong>pollution</strong> levels worldwide. As the world <strong>population</strong> continues to grow, natural <strong>resources</strong> are becoming increasingly scarce. It is <strong>essential</strong> that we adopt more <strong>sustainable</strong> practices to minimize the negative <strong>consequences</strong> of human activity. Governments should prioritize <strong>economic</strong> policies that balance <strong>development</strong> with environmental protection.</p>
+      </div>
+    </div>
+    
+    <div class="exercise">
+      <h2>Exercise 2: Essay Writing</h2>
+      <p><strong>Topic:</strong> Some people believe that technology has made our lives too complex, while others argue that it has simplified many aspects of daily life. Discuss both views and give your opinion.</p>
+      <p><strong>Instructions:</strong> Write at least 250 words. You have 40 minutes to complete this task.</p>
+      
+      <textarea id="essay" placeholder="Write your essay here..."></textarea>
+      <p>
+        <button onclick="saveEssay()">Save Essay</button>
+        <button onclick="showSampleAnswer('essay')">Show Sample Essay</button>
+      </p>
+      <div id="essay-feedback" class="feedback"></div>
+      
+      <div id="essay-sample-answer" class="sample-answer">
+        <h3>Sample Essay:</h3>
+        <p>In today's rapidly evolving world, technology has become an integral part of our daily lives. While some people argue that technological advancements have overcomplicated our existence, others believe they have made life significantly easier. This essay will explore both perspectives before presenting my own view.</p>
+        
+        <p>Those who believe technology has made life more complex have several valid points. Firstly, the constant stream of information and notifications from smartphones, computers, and other devices can be overwhelming, leading to information overload and increased stress. Additionally, as technology evolves, people must continually learn new skills to keep up, which can be challenging, especially for older generations. Furthermore, technology has blurred the boundaries between work and personal life, with many professionals feeling pressured to be available around the clock.</p>
+        
+        <p>On the other hand, proponents of technology emphasize how it has simplified countless aspects of daily life. Tasks that once required significant time and effort can now be completed with a few clicks. For example, online shopping, banking, and communication tools have eliminated the need for physical travel in many situations. Smart home devices automate household chores, while navigation apps have made finding directions effortless. Technology has also revolutionized healthcare, education, and entertainment, making these services more accessible to people worldwide.</p>
+        
+        <p>In my opinion, while technology does introduce certain complexities, its benefits in simplifying and enhancing our lives far outweigh the drawbacks. The key lies in how we manage technology rather than the technology itself. By setting boundaries, such as designated technology-free times and spaces, individuals can enjoy the conveniences technology offers without feeling overwhelmed. Additionally, companies and educational institutions should provide appropriate training to help people adapt to new technologies.</p>
+        
+        <p>In conclusion, technology has both complicated and simplified different aspects of modern life. However, with proper management and a balanced approach, we can maximize the benefits while minimizing the potential negative impacts, ultimately leading to an improved quality of life.</p>
+      </div>
+    </div>
+    
+    <div class="exercise">
+      <h2>Exercise 3: Sentence Correction</h2>
+      <p>Correct the following sentences:</p>
+      
+      <ol>
+        <li>She <input type="text" class="blank-input" data-answer="doesn't"> (don't) like coffee.</li>
+        <li>If I <input type="text" class="blank-input" data-answer="were"> (was) you, I would study harder.</li>
+        <li>They <input type="text" class="blank-input" data-answer="have been"> (has been) living here for ten years.</li>
+        <li>He <input type="text" class="blank-input" data-answer="asked"> (ask) me where I was going.</li>
+        <li>The number of students <input type="text" class="blank-input" data-answer="is"> (are) increasing every year.</li>
+      </ol>
+      
+      <button onclick="checkExercise3()">Check Answers</button>
+      <button onclick="showSampleAnswer('exercise3')">Show Correct Sentences</button>
+      <div id="exercise3-feedback" class="feedback"></div>
+      
+      <div id="exercise3-sample-answer" class="sample-answer">
+        <h3>Corrected Sentences:</h3>
+        <ol>
+          <li>She <strong>doesn't</strong> like coffee. (Third person singular requires "doesn't" instead of "don't")</li>
+          <li>If I <strong>were</strong> you, I would study harder. (Subjunctive mood uses "were" for hypothetical situations)</li>
+          <li>They <strong>have been</strong> living here for ten years. (Plural subject "they" requires "have been" not "has been")</li>
+          <li>He <strong>asked</strong> me where I was going. (Past tense is required for reported speech)</li>
+          <li>The number of students <strong>is</strong> increasing every year. ("The number" is singular and requires "is")</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="navigation">
+      <a href="index.html">Home</a> | 
+      <a href="reading.html">Reading</a> | 
+      <a href="speaking.html">Speaking</a> | 
+      <a href="listening.html">Listening</a>
+    </div>
+  </div>
+
+  <script>
+    function insertWord(element) {
+      // Find the currently focused input
+      const focusedInput = document.activeElement;
+      if (focusedInput && focusedInput.classList.contains('blank-input')) {
+        focusedInput.value = element.textContent;
+      }
+    }
+    
+    function checkExercise1() {
+      const inputs = document.querySelectorAll('.exercise:nth-child(2) .blank-input');
+      let correct = 0;
+      
+      inputs.forEach(input => {
+        const userAnswer = input.value.trim().toLowerCase();
+        const correctAnswer = input.getAttribute('data-answer').toLowerCase();
+        
+        if (userAnswer === correctAnswer) {
+          input.style.backgroundColor = '#d4edda';
+          input.style.borderColor = '#c3e6cb';
+          correct++;
+        } else {
+          input.style.backgroundColor = '#f8d7da';
+          input.style.borderColor = '#f5c6cb';
+        }
+      });
+      
+      const feedback = document.getElementById('exercise1-feedback');
+      feedback.textContent = `You got ${correct} out of 10 correct!`;
+      
+      if (correct === 10) {
+        feedback.innerHTML += '<p class="correct">Excellent job!</p>';
+      } else if (correct >= 7) {
+        feedback.innerHTML += '<p class="correct">Good work!</p>';
+      } else {
+        feedback.innerHTML += '<p class="incorrect">Keep practicing!</p>';
+      }
+    }
+    
+    function saveEssay() {
+      const essay = document.getElementById('essay').value;
+      const wordCount = essay.split(/\s+/).filter(word => word.length > 0).length;
+      
+      const feedback = document.getElementById('essay-feedback');
+      
+      if (wordCount < 250) {
+        feedback.innerHTML = `<p class="incorrect">Your essay contains ${wordCount} words. You need at least 250 words.</p>`;
+      } else {
+        feedback.innerHTML = `<p class="correct">Essay saved! Word count: ${wordCount}</p>`;
+        // In a real application, you would save the essay to a server here
+      }
+    }
+    
+    function checkExercise3() {
+      const inputs = document.querySelectorAll('.exercise:nth-child(4) .blank-input');
+      let correct = 0;
+      
+      inputs.forEach(input => {
+        const userAnswer = input.value.trim().toLowerCase();
+        const correctAnswer = input.getAttribute('data-answer').toLowerCase();
+        
+        if (userAnswer === correctAnswer) {
+          input.style.backgroundColor = '#d4edda';
+          input.style.borderColor = '#c3e6cb';
+          correct++;
+        } else {
+          input.style.backgroundColor = '#f8d7da';
+          input.style.borderColor = '#f5c6cb';
+        }
+      });
+      
+      const feedback = document.getElementById('exercise3-feedback');
+      feedback.textContent = `You got ${correct} out of 5 correct!`;
+      
+      if (correct === 5) {
+        feedback.innerHTML += '<p class="correct">Perfect!</p>';
+      } else if (correct >= 3) {
+        feedback.innerHTML += '<p class="correct">Good effort!</p>';
+      } else {
+        feedback.innerHTML += '<p class="incorrect">Review your grammar rules!</p>';
+      }
+    }
+    
+    function showSampleAnswer(id) {
+      const sampleAnswer = document.getElementById(`${id}-sample-answer`);
+      if (sampleAnswer.style.display === 'none' || !sampleAnswer.style.display) {
+        sampleAnswer.style.display = 'block';
+      } else {
+        sampleAnswer.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
